@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - MeShop Catalog</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Global & Page Styles -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        <i class="fa-solid fa-bag-shopping"></i> MeShop<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="../login/index.html" class="nav-link" id="nav-login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a></li>
+        <li><a href="../signup/index.html" class="nav-link" id="nav-signup"><i class="fa-solid fa-user-plus"></i> Signup</a></li>
+        <li><a href="../shop/index.html" class="nav-link active"><i class="fa-solid fa-store"></i> Shop</a></li>
+        <li>
+          <a href="../cart/index.html" class="nav-link cart-link">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <li><a href="../profile/index.html" class="nav-link" id="nav-profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Shop Main Content -->
+  <main class="container shop-page">
+    
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-input-group">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Search products by title, keyword, or category..."
+          autocomplete="off"
+        >
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="category-tabs" id="category-tabs">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="men's clothing">Men's Clothing</button>
+      <button class="filter-btn" data-category="women's clothing">Women's Clothing</button>
+      <button class="filter-btn" data-category="jewelery">Jewellery</button>
+      <button class="filter-btn" data-category="electronics">Electronics</button>
+    </div>
+
+    <!-- Shop Layout (Sidebar Filters + Products Grid) -->
+    <div class="shop-layout">
+      
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar">
+        <div class="filter-sidebar-header">
+          <h3>Filters</h3>
+          <button type="button" id="clear-filters-btn" class="clear-filters-btn">Reset All</button>
+        </div>
+
+        <!-- Color Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Colors</h4>
+          <ul class="filter-options-list" id="color-filters">
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="color" value="red"> Red
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="color" value="blue"> Blue
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="color" value="green"> Green
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="color" value="black"> Black
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="color" value="white"> White
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Size Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Sizes</h4>
+          <ul class="filter-options-list" id="size-filters">
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="size" value="S"> S
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="size" value="M"> M
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="size" value="L"> L
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="size" value="XL"> XL
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rating Filter Slider -->
+        <div class="filter-group">
+          <h4 class="filter-title">Rating</h4>
+          <div class="range-container">
+            <input 
+              type="range" 
+              id="rating-range" 
+              class="range-slider" 
+              min="0" 
+              max="5" 
+              step="0.5" 
+              value="0"
+            >
+            <div class="range-labels">
+              <span>0 ★</span>
+              <span id="rating-val">0 ★ & above</span>
+              <span>5 ★</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Range Filter Slider -->
+        <div class="filter-group">
+          <h4 class="filter-title">Price Range</h4>
+          <div class="range-container">
+            <input 
+              type="range" 
+              id="price-range" 
+              class="range-slider" 
+              min="0" 
+              max="1000" 
+              step="10" 
+              value="1000"
+            >
+            <div class="range-labels">
+              <span>$0</span>
+              <span id="price-val">Up to $1000</span>
+              <span>$1000</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Content Area -->
+      <section class="products-section">
+        
+        <!-- Header Controls Bar -->
+        <div class="products-header-bar">
+          <span class="products-count" id="products-count">Showing products...</span>
+          <div class="products-sort">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="default">Default</option>
+              <option value="price-low-high">Price: Low to High</option>
+              <option value="price-high-low">Price: High to Low</option>
+              <option value="rating-high-low">Rating: High to Low</option>
+              <option value="name-a-z">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid Container (populated dynamically via JS) -->
+        <div class="products-grid" id="products-grid">
+          <!-- Sample / Starter Product Card Template Structure -->
+          <article class="product-card">
+            <div class="product-image-box">
+              <span class="product-category-tag">Men's Clothing</span>
+              <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg" alt="Fjallraven Backpack">
+            </div>
+            <div class="product-details">
+              <h3 class="product-title">Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h3>
+              <div class="product-meta-row">
+                <span class="product-price">$109.95</span>
+                <div class="product-rating">
+                  <i class="fa-solid fa-star"></i>
+                  <span>3.9 (120)</span>
+                </div>
+              </div>
+              <div class="product-sizes-colors">
+                <span>Sizes: S, M, L</span>
+                <span>Colors: Red, Blue, Black</span>
+              </div>
+              <button class="btn-add-cart" data-id="1">
+                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+              </button>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 MeShop E-Commerce Project. Built with HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

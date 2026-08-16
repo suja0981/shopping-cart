@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeShop - Premium Online Shopping</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fa-solid fa-bag-shopping"></i> MeShop<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="login/index.html" class="nav-link" id="nav-login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a></li>
+        <li><a href="signup/index.html" class="nav-link" id="nav-signup"><i class="fa-solid fa-user-plus"></i> Signup</a></li>
+        <li><a href="shop/index.html" class="nav-link"><i class="fa-solid fa-store"></i> Shop</a></li>
+        <li>
+          <a href="cart/index.html" class="nav-link cart-link">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <li><a href="profile/index.html" class="nav-link" id="nav-profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> New Season Collection</span>
+      <h1 class="hero-title">Experience <span>Smart & Modern</span> Shopping</h1>
+      <p class="hero-subtitle">Discover high-quality apparel, fine jewellery, and cutting-edge electronics powered dynamically by FakeStoreAPI with instant filtering and cart management.</p>
+      <div class="hero-actions">
+        <a href="shop/index.html" class="btn btn-accent"><i class="fa-solid fa-bag-shopping"></i> Explore Shop</a>
+        <a href="signup/index.html" class="btn btn-outline"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Key Features Banner -->
+  <main class="container">
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="feature-text">
+          <h4>FakeStore API</h4>
+          <p>Real-time dynamic product catalogue fetching.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+        <div class="feature-text">
+          <h4>Smart Filtering</h4>
+          <p>Instant category, price, rating, and color filters.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-cart-arrow-down"></i></div>
+        <div class="feature-text">
+          <h4>Local Cart Sync</h4>
+          <p>Persistent cart state managed seamlessly via localStorage.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="feature-text">
+          <h4>Razorpay Ready</h4>
+          <p>Ready for frictionless payment gateway checkout.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">MeShop<span>.</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop/index.html">Shop</a></li>
+        <li><a href="cart/index.html">Cart</a></li>
+        <li><a href="profile/index.html">Profile</a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 MeShop E-Commerce Project. Built with HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

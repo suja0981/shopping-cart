@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - MeShop</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Global & Page Styles -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        <i class="fa-solid fa-bag-shopping"></i> MeShop<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="../login/index.html" class="nav-link" id="nav-login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a></li>
+        <li><a href="../signup/index.html" class="nav-link active" id="nav-signup"><i class="fa-solid fa-user-plus"></i> Signup</a></li>
+        <li><a href="../shop/index.html" class="nav-link"><i class="fa-solid fa-store"></i> Shop</a></li>
+        <li>
+          <a href="../cart/index.html" class="nav-link cart-link">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <li><a href="../profile/index.html" class="nav-link" id="nav-profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Signup Form Section -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p>Join MeShop to start browsing & purchasing products</p>
+      </div>
+
+      <form id="signup-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name" class="form-label">First Name</label>
+            <input type="text" id="first-name" class="form-control" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="last-name" class="form-label">Last Name</label>
+            <input type="text" id="last-name" class="form-control" placeholder="Doe" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password" class="form-label">Confirm Password</label>
+          <input type="password" id="confirm-password" class="form-control" placeholder="Confirm your password" required>
+        </div>
+
+        <button type="submit" id="signup-btn" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-user-plus"></i> Sign Up
+        </button>
+
+        <div id="auth-message" class="auth-message"></div>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="../login/index.html">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 MeShop E-Commerce Project. Built with HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

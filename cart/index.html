@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - MeShop</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Global & Page Styles -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        <i class="fa-solid fa-bag-shopping"></i> MeShop<span>.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="../login/index.html" class="nav-link" id="nav-login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a></li>
+        <li><a href="../signup/index.html" class="nav-link" id="nav-signup"><i class="fa-solid fa-user-plus"></i> Signup</a></li>
+        <li><a href="../shop/index.html" class="nav-link"><i class="fa-solid fa-store"></i> Shop</a></li>
+        <li>
+          <a href="../cart/index.html" class="nav-link active cart-link">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+        <li><a href="../profile/index.html" class="nav-link" id="nav-profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cart Page Main Content -->
+  <main class="container cart-page">
+    <div class="cart-page-header">
+      <h2>My Shopping Cart</h2>
+    </div>
+
+    <div class="cart-layout">
+      
+      <!-- Cart Items Section -->
+      <section class="cart-items-container" id="cart-items-container">
+        
+        <!-- Starter / Sample Cart Item Card (Populated dynamically via JS) -->
+        <article class="cart-item-card" data-id="1">
+          <div class="cart-item-image">
+            <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg" alt="Fjallraven Backpack">
+          </div>
+          <div class="cart-item-info">
+            <h4>Fjallraven - Foldsack No. 1 Backpack</h4>
+            <p class="cart-item-meta">Size: M | Color: Black</p>
+            <span class="cart-item-price">$109.95</span>
+          </div>
+          <div class="cart-item-actions">
+            <button class="btn-remove-item" data-id="1">
+              <i class="fa-solid fa-trash-can"></i> Remove
+            </button>
+          </div>
+        </article>
+
+        <!-- Empty Cart State (Toggle display in JS if cart is empty) -->
+        <div class="empty-cart-state" id="empty-cart-msg" style="display: none;">
+          <i class="fa-solid fa-cart-shopping empty-cart-icon"></i>
+          <h3>Your Cart is Currently Empty</h3>
+          <p>Explore our wide range of products and find your favorite items!</p>
+          <a href="../shop/index.html" class="btn btn-primary">
+            <i class="fa-solid fa-store"></i> Return To Shop
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Checkout Summary Sidebar -->
+      <aside class="checkout-card">
+        <h3>Order Summary</h3>
+        <ul class="summary-list">
+          <li class="summary-row">
+            <span>Items Subtotal</span>
+            <span id="subtotal-amount">$109.95</span>
+          </li>
+          <li class="summary-row">
+            <span>Estimated Shipping</span>
+            <span id="shipping-amount" style="color: var(--success);">FREE</span>
+          </li>
+          <li class="summary-row">
+            <span>Estimated Tax (5%)</span>
+            <span id="tax-amount">$5.50</span>
+          </li>
+          <div class="summary-divider"></div>
+          <li class="summary-row total">
+            <span>Total Payable</span>
+            <span id="total-amount">$115.45</span>
+          </li>
+        </ul>
+
+        <div class="checkout-actions">
+          <button id="checkout-btn" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-lock"></i> Click To Checkout
+          </button>
+          <a href="../shop/index.html" class="btn btn-outline-dark btn-block btn-sm">
+            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 MeShop E-Commerce Project. Built with HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
